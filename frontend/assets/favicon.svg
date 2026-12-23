@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="wing" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="55%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#0b1120"/>
+  <path d="M52 14L12 29.5l14.5 5.2L44 21.5 31.2 38l12.3 10.2L52 14z" fill="url(#wing)"/>
+  <path d="M26.5 34.7L24 49l7.2-11" fill="#e0f2fe" fill-opacity="0.85"/>
+</svg>

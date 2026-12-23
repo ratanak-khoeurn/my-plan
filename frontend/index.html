@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="My-plan — A modern, dynamic spatial note board & task cockpit powered by a live Python REST API." />
+  <title>My-plan — Dynamic Workspace & Notes</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Subtle aurora backdrop -->
+    <div class="ambient-glow ambient-glow--one" aria-hidden="true"></div>
+    <div class="ambient-glow ambient-glow--two" aria-hidden="true"></div>
+
+    <!-- Mobile backdrop -->
+    <div class="sidebar-scrim" id="sidebarScrim" aria-hidden="true"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+      <div class="brand">
+        <a href="#plan" class="brand__link" data-nav="plan" title="My-plan Home">
+          <span class="brand__logo" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="22" height="22" fill="none">
+              <path d="M27.5 6L4.5 15l8.2 3 10.6-8-7.4 9.7 7.1 5.8L27.5 6z" fill="currentColor"/>
+              <path d="M12.7 18l-1.5 8 4.7-6.3" fill="currentColor" fill-opacity="0.5"/>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <strong id="brandTitle" title="Double-click to rename workspace">My-plan</strong>
+            <small>Dynamic Flight Deck</small>
+          </span>
+        </a>
+        <div class="brand__controls">
+          <button class="icon-btn icon-btn--xs sidebar__collapse-btn" id="collapseSidebarBtn" title="Collapse sidebar ([)" aria-label="Collapse sidebar" aria-expanded="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18"/><path d="m15 9-3 3 3 3"/></svg>
+          </button>
+          <button class="icon-btn sidebar__close" id="closeSidebarBtn" aria-label="Close navigation menu">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar__cta-row">
+        <button class="btn btn--primary btn--full new-note-cta" id="sidebarNewBtn" title="New Card (N)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span class="sidebar-label">New Card</span>
+          <kbd class="sidebar-label">N</kbd>
+        </button>
+      </div>
+
+      <div class="sidebar__scroll">
+        <nav class="nav-group" aria-label="Views">
+          <div class="nav-group__label"><span>Workspace</span></div>
+          <button class="nav-item is-active" data-view="plan" title="plan Canvas">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span class="sidebar-label">plan Canvas</span>
+            <span class="nav-badge sidebar-label" id="countAll">0</span>
+          </button>
+          <button class="nav-item" data-view="daily" title="Daily Tasks">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>
+            <span class="sidebar-label">Daily Tasks</span>
+            <span class="nav-badge nav-badge--accent sidebar-label" id="countDaily">0/0</span>
+          </button>
+          <button class="nav-item" data-view="notes" title="All Notes">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+            <span class="sidebar-label">All Notes</span>
+          </button>
+          <button class="nav-item" data-view="board" title="Flight Board">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="11" rx="1.5"/><rect x="16" y="4" width="5" height="14" rx="1.5"/></svg>
+            <span class="sidebar-label">Flight Board</span>
+            <span class="nav-badge nav-badge--accent sidebar-label" id="countActive">0</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-divider"></div>
+
+        <nav class="nav-group" aria-label="Library">
+          <div class="nav-group__label"><span>Library</span></div>
+          <button class="nav-item" data-view="pinned" title="Pinned Cards">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1z"/></svg>
+            <span class="sidebar-label">Pinned</span>
+            <span class="nav-badge sidebar-label" id="countPinned">0</span>
+          </button>
+          <button class="nav-item" data-view="archived" title="Archive">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="5" rx="1"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9M10 13h4"/></svg>
+            <span class="sidebar-label">Archive</span>
+            <span class="nav-badge sidebar-label" id="countArchived">0</span>
+          </button>
+          <button class="nav-item" data-view="api" title="API Explorer">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16"/></svg>
+            <span class="sidebar-label">API Explorer</span>
+            <span class="nav-dot" aria-label="Live"></span>
+          </button>
+        </nav>
+
+        <div class="sidebar-divider sidebar-hide-collapsed"></div>
+
+        <div class="nav-group nav-group--tags sidebar-hide-collapsed" id="tagsGroup">
+          <div class="nav-group__label">
+            <button type="button" class="section-toggle" id="toggleTagsBtn" aria-expanded="true">
+              <svg class="section-toggle__chev" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+              <span>Tags</span>
+              <span class="section-count" id="tagsCountLabel">0</span>
+            </button>
+            <button class="text-link hidden" id="clearTagFilter">Clear</button>
+          </div>
+          <div class="tag-list" id="sidebarTags"></div>
+        </div>
+      </div>
+
+      <div class="sidebar__footer">
+        <button type="button" class="progress-widget sidebar-hide-collapsed" id="progressWidget" title="Open Daily Tasks">
+          <div class="progress-widget__row">
+            <span class="progress-widget__title">Today's Flight</span>
+            <strong id="sidebarDailyPct">0%</strong>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-bar__fill progress-bar__fill--emerald" id="sidebarDailyBar" style="width: 0%"></div>
+          </div>
+          <div class="progress-widget__meta">
+            <small id="sidebarDailyMeta">0/0 daily tasks</small>
+            <small class="progress-streak" id="sidebarStreak">🔥 0d</small>
+          </div>
+          <div class="progress-widget__sub">
+            <div class="progress-widget__row">
+              <span>Checklists</span>
+              <strong id="sidebarCompletionPct">0%</strong>
+            </div>
+            <div class="progress-bar progress-bar--thin">
+              <div class="progress-bar__fill" id="sidebarCompletionBar" style="width: 0%"></div>
+            </div>
+            <small id="sidebarChecklistMeta">0/0 checklist tasks done</small>
+          </div>
+        </button>
+
+        <div class="sidebar__actions">
+          <button class="chip-btn" id="themeToggleBtn" title="Switch Light / Dark theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <span class="sidebar-label" id="themeToggleLabel">Light</span>
+          </button>
+          <button class="chip-btn" id="exportBtn" title="Export workspace JSON">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            <span class="sidebar-label">Export</span>
+          </button>
+          <button class="chip-btn" id="importBtn" title="Import workspace JSON">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+            <span class="sidebar-label">Import</span>
+          </button>
+          <input type="file" id="importFileInput" accept="application/json" hidden />
+        </div>
+
+        <div class="sidebar__meta sidebar-hide-collapsed">
+          <span>SQLite local</span>
+          <span>v1.0 • <kbd>[</kbd> rail</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button class="icon-btn topbar__menu-btn" id="openSidebarBtn" aria-label="Open navigation menu">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="searchInput" placeholder="Search notes, tags, snippets..." aria-label="Search workspace" autocomplete="off" />
+            <kbd>/</kbd>
+          </div>
+        </div>
+
+        <div class="topbar__right">
+          <button class="cmd-trigger" id="cmdPaletteBtn" title="Open Command Palette (Ctrl+K)">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+            <span>Command</span>
+            <kbd>Ctrl+K</kbd>
+          </button>
+
+          <button class="api-status" id="apiStatusBtn" title="Backend REST API status">
+            <span class="api-status__dot"></span>
+            <span id="apiStatusText">API Ready</span>
+          </button>
+
+          <div class="split-create">
+            <button class="btn btn--primary btn--sm" id="topbarNewBtn">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              <span>Create</span>
+            </button>
+            <button class="btn btn--primary btn--sm split-create__caret" id="quickCreateMenuBtn" aria-label="Choose card type" aria-expanded="false">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="dropdown-menu hidden" id="quickCreateMenu" role="menu">
+              <button class="dropdown-item" data-create-type="note" role="menuitem">
+                <span class="type-dot type-dot--sky"></span>
+                <span><strong>Note Card</strong><small>Markdown notes &amp; ideas</small></span>
+              </button>
+              <button class="dropdown-item" data-create-type="checklist" role="menuitem">
+                <span class="type-dot type-dot--indigo"></span>
+                <span><strong>Checklist</strong><small>Interactive toggleable tasks</small></span>
+              </button>
+              <button class="dropdown-item" data-create-type="snippet" role="menuitem">
+                <span class="type-dot type-dot--emerald"></span>
+                <span><strong>Code Snippet</strong><small>Copyable monospace block</small></span>
+              </button>
+              <button class="dropdown-item" data-create-type="tracker" role="menuitem">
+                <span class="type-dot type-dot--amber"></span>
+                <span><strong>Action Tracker</strong><small>Live +/- habit &amp; goal counter</small></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Workspace Header / Stats / Filters -->
+      <section class="workspace-bar" id="workspaceBar">
+        <div class="workspace-bar__title">
+          <h1 id="viewTitle">plan Canvas</h1>
+          <p id="viewSubtitle">Drag cards anywhere, double-click to drop a new note — synced live to SQLite.</p>
+        </div>
+        <div class="stats-strip" id="statsStrip">
+          <div class="stat-pill">
+            <span class="stat-pill__value" id="statTotal">0</span>
+            <span class="stat-pill__label">Cards</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-pill__value" id="statInFlight">0</span>
+            <span class="stat-pill__label">In Flight</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-pill__value" id="statDone">0</span>
+            <span class="stat-pill__label">Landed</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-pill__value" id="statTags">0</span>
+            <span class="stat-pill__label">Tags</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dynamic Filter Ribbon (hidden in API view) -->
+      <section class="filter-ribbon" id="filterRibbon">
+        <div class="segmented" id="typeFilterGroup" role="group" aria-label="Filter by card type">
+          <button class="segmented__btn is-active" data-type="">All</button>
+          <button class="segmented__btn" data-type="note">Notes</button>
+          <button class="segmented__btn" data-type="checklist">Checklists</button>
+          <button class="segmented__btn" data-type="snippet">Snippets</button>
+          <button class="segmented__btn" data-type="tracker">Trackers</button>
+        </div>
+
+        <div class="filter-ribbon__right" id="viewToolbar">
+          <!-- Dynamically populated per view (canvas zoom/snap/arrange, sort select, etc.) -->
+        </div>
+      </section>
+
+      <!-- Active View Container -->
+      <main class="view-container" id="viewContainer" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Note / Card Editor Modal -->
+  <dialog class="modal" id="editorModal" aria-labelledby="editorModalTitle">
+    <form class="modal__surface" id="editorForm" method="dialog">
+      <div class="modal__header">
+        <div>
+          <span class="modal__eyebrow" id="editorModalEyebrow">New Card</span>
+          <h2 id="editorModalTitle">Create on My-plan</h2>
+        </div>
+        <button type="button" class="icon-btn" id="closeEditorBtn" aria-label="Close editor">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="modal__body">
+        <div class="field">
+          <label for="fieldTitle">Title</label>
+          <input id="fieldTitle" name="title" type="text" maxlength="160" placeholder="Give your card a clear title..." required />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="fieldType">Card Type</label>
+            <select id="fieldType" name="item_type">
+              <option value="note">Note (Markdown)</option>
+              <option value="checklist">Checklist</option>
+              <option value="snippet">Code Snippet</option>
+              <option value="tracker">Action Tracker</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fieldStatus">Status</label>
+            <select id="fieldStatus" name="status">
+              <option value="todo">Planned (To Do)</option>
+              <option value="in_progress">In Flight (In Progress)</option>
+              <option value="done">Landed (Done)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fieldPriority">Priority</label>
+            <select id="fieldPriority" name="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fieldDueDate">Due Date</label>
+            <input id="fieldDueDate" name="due_date" type="date" />
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field__header">
+            <label for="fieldContent" id="contentLabel">Content (Markdown supported)</label>
+            <div class="segmented segmented--sm" id="editorTabGroup">
+              <button type="button" class="segmented__btn is-active" data-editor-tab="write">Write</button>
+              <button type="button" class="segmented__btn" data-editor-tab="preview">Preview</button>
+            </div>
+          </div>
+          <textarea id="fieldContent" name="content" rows="6" placeholder="Write thoughts, **bold ideas**, lists, or `inline code`..."></textarea>
+          <div class="markdown-preview hidden" id="contentPreview"></div>
+        </div>
+
+        <!-- Snippet-only language field -->
+        <div class="field hidden" id="snippetFields">
+          <label for="fieldLanguage">Snippet Language</label>
+          <select id="fieldLanguage" name="language">
+            <option value="bash">bash / curl</option>
+            <option value="javascript">javascript</option>
+            <option value="python">python</option>
+            <option value="json">json</option>
+            <option value="sql">sql</option>
+            <option value="html">html</option>
+            <option value="css">css</option>
+            <option value="text">plain text</option>
+          </select>
+        </div>
+
+        <!-- Tracker-only fields -->
+        <div class="field-row hidden" id="trackerFields">
+          <div class="field">
+            <label for="fieldCounterValue">Current Value</label>
+            <input id="fieldCounterValue" name="counter_value" type="number" min="0" value="0" />
+          </div>
+          <div class="field">
+            <label for="fieldCounterTarget">Target Goal</label>
+            <input id="fieldCounterTarget" name="counter_target" type="number" min="1" value="10" />
+          </div>
+          <div class="field">
+            <label for="fieldCounterUnit">Unit Label</label>
+            <input id="fieldCounterUnit" name="counter_unit" type="text" maxlength="20" value="pts" placeholder="hrs, pages, pts" />
+          </div>
+        </div>
+
+        <!-- Checklist builder -->
+        <div class="field hidden" id="checklistFields">
+          <label>Checklist Items</label>
+          <div class="checklist-editor" id="checklistEditorList"></div>
+          <div class="checklist-add-row">
+            <input type="text" id="newChecklistInput" placeholder="Add a checklist item and press Enter..." />
+            <button type="button" class="btn btn--secondary btn--sm" id="addChecklistRowBtn">Add</button>
+          </div>
+        </div>
+
+        <div class="field-row field-row--align-center">
+          <div class="field field--grow">
+            <label for="fieldTags">Tags (comma separated)</label>
+            <input id="fieldTags" name="tags" type="text" placeholder="planning, api, ideas" />
+          </div>
+          <div class="field">
+            <label>Card Color</label>
+            <div class="color-picker" id="colorPicker">
+              <button type="button" class="swatch swatch--sky is-active" data-color="sky" aria-label="Sky blue"></button>
+              <button type="button" class="swatch swatch--indigo" data-color="indigo" aria-label="Indigo"></button>
+              <button type="button" class="swatch swatch--emerald" data-color="emerald" aria-label="Emerald"></button>
+              <button type="button" class="swatch swatch--amber" data-color="amber" aria-label="Amber"></button>
+              <button type="button" class="swatch swatch--rose" data-color="rose" aria-label="Rose"></button>
+              <button type="button" class="swatch swatch--slate" data-color="slate" aria-label="Slate"></button>
+            </div>
+          </div>
+        </div>
+
+        <label class="toggle-row">
+          <input type="checkbox" id="fieldPinned" />
+          <span>Pin this card to the top</span>
+        </label>
+      </div>
+
+      <div class="modal__footer">
+        <button type="button" class="btn btn--danger-ghost hidden" id="editorDeleteBtn">Delete</button>
+        <div class="modal__footer-right">
+          <button type="button" class="btn btn--ghost" id="cancelEditorBtn">Cancel</button>
+          <button type="submit" class="btn btn--primary" id="saveEditorBtn">Save Card</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Daily Task Edit Modal -->
+  <dialog class="modal" id="dailyModal" aria-labelledby="dailyModalTitle">
+    <form class="modal__surface" id="dailyForm" method="dialog">
+      <div class="modal__header">
+        <div>
+          <span class="modal__eyebrow">Daily Task</span>
+          <h2 id="dailyModalTitle">Edit Daily Task</h2>
+        </div>
+        <button type="button" class="icon-btn" id="closeDailyBtn" aria-label="Close daily task editor">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <div class="field">
+          <label for="dailyTitle">Task Title</label>
+          <input id="dailyTitle" type="text" maxlength="160" required placeholder="What needs to happen?" />
+        </div>
+        <div class="field">
+          <label for="dailyDesc">Description (optional)</label>
+          <textarea id="dailyDesc" rows="3" maxlength="500" placeholder="Add quick notes or acceptance criteria..."></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="dailyTime">Time Slot</label>
+            <input id="dailyTime" type="time" />
+          </div>
+          <div class="field">
+            <label for="dailyCategory">Category</label>
+            <select id="dailyCategory">
+              <option value="work">Work</option>
+              <option value="health">Health</option>
+              <option value="learning">Learning</option>
+              <option value="personal">Personal</option>
+              <option value="general">General</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dailyPriority">Priority</label>
+            <select id="dailyPriority">
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dailyColor">Accent</label>
+            <select id="dailyColor">
+              <option value="sky">Sky</option>
+              <option value="indigo">Indigo</option>
+              <option value="emerald">Emerald</option>
+              <option value="amber">Amber</option>
+              <option value="rose">Rose</option>
+              <option value="slate">Slate</option>
+            </select>
+          </div>
+        </div>
+        <label class="toggle-row">
+          <input type="checkbox" id="dailyRepeat" checked />
+          <span>Repeat every day automatically (uncheck for one-off date task)</span>
+        </label>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn--danger-ghost" id="dailyDeleteBtn">Delete</button>
+        <div class="modal__footer-right">
+          <button type="button" class="btn btn--ghost" id="cancelDailyBtn">Cancel</button>
+          <button type="submit" class="btn btn--primary">Save Task</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Command Palette Modal -->
+  <dialog class="modal modal--palette" id="commandModal" aria-label="Command palette">
+    <div class="palette">
+      <div class="palette__search">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="commandInput" placeholder="Jump to a card, run an action, or switch view..." autocomplete="off" />
+        <kbd>Esc</kbd>
+      </div>
+      <div class="palette__list" id="commandList"></div>
+    </div>
+  </dialog>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

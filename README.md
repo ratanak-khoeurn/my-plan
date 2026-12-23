@@ -1,10 +1,10 @@
-# My-Plane ✈
+# My-plan ✈
 
 A modern, dynamic spatial note board & task cockpit powered by a live **Python + SQLite REST API** with zero external build steps or package installs required.
 
 ## Highlights
 
-- **Plane Canvas (Spatial Freeform Board)** — Drag notes, checklists, code snippets, and action trackers anywhere on a dot-grid canvas. Double-click empty space to drop a new card right there. Toggle snap-to-grid, zoom in/out, or click **Auto-Arrange**.
+- **plan Canvas (Spatial Freeform Board)** — Drag notes, checklists, code snippets, and action trackers anywhere on a dot-grid canvas. Double-click empty space to drop a new card right there. Toggle snap-to-grid, zoom in/out, or click **Auto-Arrange**.
 - **Dynamic Cards** — Not just static notes:
   - **Notes**: Markdown formatting (`**bold**`, `*italic*`, lists, blockquotes, `` `code` ``, links) with Write/Preview editor.
   - **Checklists**: Toggle tasks and add new items inline right on the card with a live progress bar.
@@ -41,7 +41,7 @@ python -m unittest discover -s tests -v
 ## Project Structure
 
 ```text
-My-Plane/
+My-plan/
 ├── backend/
 │   ├── config.py        # Paths, ports, and validation constants
 │   ├── db.py            # SQLite schema (WAL mode) + starter workspace seed
@@ -52,12 +52,12 @@ My-Plane/
 │   ├── index.html       # Semantic app shell + native <dialog> modals
 │   ├── css/             # Design tokens, dark/light themes, layout & components
 │   ├── js/              # Fetch API client, Markdown renderer, cards & views
-│   └── assets/          # Custom My-Plane SVG favicon
+│   └── assets/          # Custom My-plan SVG favicon
 ├── tests/
 │   └── test_api.py      # Integration test suite covering all API routes
 ├── run.py               # Single-command launcher
 ├── start.ps1            # Windows PowerShell launcher
-└── data/                # Auto-created SQLite database (my_plane.db)
+└── data/                # Auto-created SQLite database (my_plan.db)
 ```
 
 ## REST API Reference
@@ -72,7 +72,7 @@ Base URL: `http://127.0.0.1:8765`
 | `GET` | `/api/items/:id` | Retrieve a single card with its checklist items |
 | `PATCH` | `/api/items/:id` | Partially update a card |
 | `DELETE` | `/api/items/:id` | Permanently delete a card |
-| `PATCH` | `/api/items/:id/position` | Save Plane Canvas coordinates (`pos_x`, `pos_y`, `bring_to_front`) |
+| `PATCH` | `/api/items/:id/position` | Save plan Canvas coordinates (`pos_x`, `pos_y`, `bring_to_front`) |
 | `POST` | `/api/items/auto-arrange` | Arrange active cards into a clean canvas grid |
 | `POST` | `/api/items/:id/duplicate` | Duplicate an existing card (including checklist entries) |
 | `POST` | `/api/items/:id/checklist` | Add a checklist item inline |
@@ -89,12 +89,12 @@ Base URL: `http://127.0.0.1:8765`
 | `GET` | `/api/tags` | List all active tags with usage counts |
 | `GET` | `/api/stats` | Workspace stats, status breakdown, checklist progress & recent activity |
 | `GET` | `/api/settings` | Fetch workspace preferences |
-| `PATCH` | `/api/settings` | Update preferences (`plane_name`, `theme`, `snap_to_grid`, `show_stats`) |
+| `PATCH` | `/api/settings` | Update preferences (`plan_name`, `theme`, `snap_to_grid`, `show_stats`) |
 | `GET` | `/api/export` | Export full workspace as JSON |
 | `POST` | `/api/import` | Import workspace JSON backup (`replace: false` by default) |
 
 ## Configuration (Environment Variables)
 
-- `MY_PLANE_HOST` (default `127.0.0.1`)
-- `MY_PLANE_PORT` (default `8765`)
-- `MY_PLANE_DB_PATH` (default `./data/my_plane.db`)
+- `MY_plan_HOST` (default `127.0.0.1`)
+- `MY_plan_PORT` (default `8765`)
+- `MY_plan_DB_PATH` (default `./data/my_plan.db`)
