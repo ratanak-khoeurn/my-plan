@@ -1,4 +1,4 @@
-"""HTTP REST API dispatcher and static SPA server for My-plan."""
+"""HTTP REST API dispatcher and static SPA server for My-plane."""
 
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 from .config import APP_NAME, APP_VERSION, DEFAULT_HOST, DEFAULT_PORT, FRONTEND_DIR, MAX_BODY_BYTES
 from .db import init_db, utc_now_iso
-from .repository import NotFoundError, planRepository, ValidationError
+from .repository import NotFoundError, planeRepository, ValidationError
 
 START_TIME = time.monotonic()
 
@@ -28,9 +28,9 @@ mimetypes.add_type("application/json; charset=utf-8", ".json")
 
 
 class APIHandler(BaseHTTPRequestHandler):
-    """Handles /api/* REST requests and serves the static My-plan frontend."""
+    """Handles /api/* REST requests and serves the static My-plane frontend."""
 
-    repo: planRepository
+    repo: planeRepository
     frontend_dir: Path = FRONTEND_DIR
 
     def log_message(self, format: str, *args: Any) -> None:
@@ -404,7 +404,7 @@ def create_server(
 ) -> ThreadingHTTPServer:
     """Initialize SQLite storage and create a configured ThreadingHTTPServer."""
     init_db(db_path=db_path, seed=seed)
-    repo = planRepository(db_path=db_path)
+    repo = planeRepository(db_path=db_path)
 
     class BoundHandler(APIHandler):
         pass
@@ -415,12 +415,12 @@ def create_server(
 
 
 def run_server(host: str = DEFAULT_HOST, port: int = DEFAULT_PORT) -> None:
-    """Start the My-plan backend API and frontend server."""
+    """Start the My-plane backend API and frontend server."""
     try:
         server = create_server(host=host, port=port)
     except OSError as exc:
         print(f"Could not bind http://{host}:{port} ({exc}).")
-        print(f"If My-plan is already running, open http://{host}:{port} in your browser.")
+        print(f"If My-plane is already running, open http://{host}:{port} in your browser.")
         print(f"Otherwise run with another port, e.g.: python run.py --port {port + 1}")
         raise SystemExit(1) from exc
     actual_host, actual_port = server.server_address[:2]
@@ -432,6 +432,6 @@ def run_server(host: str = DEFAULT_HOST, port: int = DEFAULT_PORT) -> None:
     try:
         server.serve_forever()
     except KeyboardInterrupt:
-        print("\nLanding My-plan server gracefully...")
+        print("\nLanding My-plane server gracefully...")
     finally:
         server.server_close()

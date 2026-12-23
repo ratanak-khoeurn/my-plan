@@ -35,7 +35,7 @@ const ENDPOINTS = [
   {
     method: "POST",
     path: "/api/items/auto-arrange",
-    desc: "Re-align all active cards cleanly into a grid on the plan Canvas.",
+    desc: "Re-align all active cards cleanly into a grid on the plane Canvas.",
     sampleBody: { columns: 3 },
   },
   {
@@ -76,7 +76,7 @@ const ENDPOINTS = [
   {
     method: "PATCH",
     path: "/api/settings",
-    desc: "Update workspace settings (plan_name, theme, snap_to_grid).",
+    desc: "Update workspace settings (plane_name, theme, snap_to_grid).",
     sampleBody: { snap_to_grid: true },
   },
   { method: "GET", path: "/api/export", desc: "Export entire workspace as portable JSON." },
@@ -126,7 +126,7 @@ export function renderApiLabView(container, state, onDataMutated) {
         <strong>Live Response</strong>
         <span id="apiResponseMeta">Ready — click Send Request</span>
       </div>
-      <pre class="api-code" id="apiResponseOutput">{\n  "hint": "Click 'Send Request' to execute this call against your live My-plan backend."\n}</pre>
+      <pre class="api-code" id="apiResponseOutput">{\n  "hint": "Click 'Send Request' to execute this call against your live My-plane backend."\n}</pre>
     `;
 
     runner.querySelector("#copyCurlBtn").addEventListener("click", () => {

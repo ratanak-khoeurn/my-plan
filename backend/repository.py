@@ -1,4 +1,4 @@
-"""Data access and validation layer for My-plan."""
+"""Data access and validation layer for My-plane."""
 
 from __future__ import annotations
 
@@ -125,8 +125,8 @@ def _log_activity(conn: sqlite3.Connection, item_id: str | None, action: str, su
     )
 
 
-class planRepository:
-    """Repository wrapping all SQLite operations for My-plan."""
+class planeRepository:
+    """Repository wrapping all SQLite operations for My-plane."""
 
     def __init__(self, db_path: Path | None = None) -> None:
         self.db_path = db_path
@@ -476,7 +476,7 @@ class planRepository:
                     "UPDATE items SET pos_x = ?, pos_y = ?, z_index = ? WHERE id = ?",
                     (start_x + col * gap_x, start_y + row_idx * gap_y, idx + 1, r["id"]),
                 )
-            _log_activity(conn, None, "arrange", f"Auto-arranged {len(rows)} cards on the plan Canvas")
+            _log_activity(conn, None, "arrange", f"Auto-arranged {len(rows)} cards on the plane Canvas")
         return self.list_items(archived=False, sort="canvas")
 
     def delete_item(self, item_id: str) -> dict[str, Any]:
@@ -1007,7 +1007,7 @@ class planRepository:
             rows = conn.execute("SELECT key, value FROM settings").fetchall()
         raw = {r["key"]: r["value"] for r in rows}
         return {
-            "plan_name": raw.get("plan_name", "My-plan"),
+            "plane_name": raw.get("plane_name", "My-plane"),
             "theme": raw.get("theme", "dark"),
             "snap_to_grid": raw.get("snap_to_grid", "true") == "true",
             "show_stats": raw.get("show_stats", "true") == "true",
@@ -1018,11 +1018,11 @@ class planRepository:
             raise ValidationError("Request body must be a JSON object.")
         now = utc_now_iso()
         updates: dict[str, str] = {}
-        if "plan_name" in payload:
-            name = str(payload["plan_name"]).strip()[:48]
+        if "plane_name" in payload:
+            name = str(payload["plane_name"]).strip()[:48]
             if not name:
-                raise ValidationError("plan_name cannot be empty.")
-            updates["plan_name"] = name
+                raise ValidationError("plane_name cannot be empty.")
+            updates["plane_name"] = name
         if "theme" in payload:
             updates["theme"] = _validate_choice(payload["theme"], VALID_THEMES, "theme")
         if "snap_to_grid" in payload:
@@ -1044,7 +1044,7 @@ class planRepository:
 
     def export_workspace(self) -> dict[str, Any]:
         return {
-            "app": "My-plan",
+            "app": "My-plane",
             "exported_at": utc_now_iso(),
             "settings": self.get_settings(),
             "items": self.list_items(archived=None, sort="created"),

@@ -1,1 +1,1 @@
-"""My-plan backend package."""
+"""My-plane backend package."""

@@ -1,4 +1,4 @@
-// Shared interactive card builder used by plan Canvas, Notes Grid, and Flight Board
+// Shared interactive card builder used by plane Canvas, Notes Grid, and Flight Board
 
 import { escapeHtml, renderMarkdown, timeAgo } from "./markdown.js";
 import { STATUS_LABELS, TYPE_LABELS, copyToClipboard, downloadFile, itemToMarkdown } from "./ui.js";
@@ -8,7 +8,7 @@ export function createCardElement(item, handlers, extraClass = "") {
   card.className = `card card--${item.color || "sky"} ${extraClass}`.trim();
   card.dataset.id = item.id;
 
-  const statusLabel = STATUS_LABELS[item.status] || "Planned";
+  const statusLabel = STATUS_LABELS[item.status] || "planened";
   const typeLabel = TYPE_LABELS[item.item_type] || "Note";
 
   const dueHtml = item.due_date

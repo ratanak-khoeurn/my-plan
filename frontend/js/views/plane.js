@@ -1,17 +1,17 @@
-// plan Canvas — spatial draggable dot-grid board with snap-to-grid, zoom, double-click create & auto-arrange
+// plane Canvas — spatial draggable dot-grid board with snap-to-grid, zoom, double-click create & auto-arrange
 
 import { createCardElement } from "../card.js";
 
 const GRID_STEP = 20;
 
-export function renderplanView(container, state, handlers) {
+export function renderplaneView(container, state, handlers) {
   container.innerHTML = "";
 
   const viewport = document.createElement("div");
-  viewport.className = "plan-viewport";
+  viewport.className = "plane-viewport";
 
   const stage = document.createElement("div");
-  stage.className = "plan-stage";
+  stage.className = "plane-stage";
   stage.style.transform = `scale(${state.canvasZoom || 1})`;
 
   if (!state.items.length) {
@@ -20,7 +20,7 @@ export function renderplanView(container, state, handlers) {
     empty.style.paddingTop = "110px";
     empty.innerHTML = `
       <div class="empty-state__icon">✈</div>
-      <h3>Your plan Canvas is clear</h3>
+      <h3>Your plane Canvas is clear</h3>
       <p>Double-click anywhere on the dot grid or click <strong>Create</strong> to drop your first note, checklist, snippet, or tracker.</p>
     `;
     stage.appendChild(empty);
@@ -31,7 +31,7 @@ export function renderplanView(container, state, handlers) {
   let topZ = state.items.reduce((acc, it) => Math.max(acc, it.z_index || 1), 1);
 
   for (const item of state.items) {
-    const card = createCardElement(item, handlers, "plan-card");
+    const card = createCardElement(item, handlers, "plane-card");
     const x = Number(item.pos_x ?? 40);
     const y = Number(item.pos_y ?? 36);
     card.style.left = `${x}px`;
@@ -116,7 +116,7 @@ export function renderplanView(container, state, handlers) {
   viewport.appendChild(stage);
 
   const hint = document.createElement("div");
-  hint.className = "plan-hint";
+  hint.className = "plane-hint";
   hint.textContent = "Drag cards freely • Double-click empty space to drop a note • Click status badge to advance";
   viewport.appendChild(hint);
 

@@ -10,7 +10,7 @@ export function renderNotesView(container, state, handlers) {
     empty.className = "empty-state";
     const msg =
       state.view === "archived"
-        ? "No archived cards yet. Archive cards to keep your active plan tidy."
+        ? "No archived cards yet. Archive cards to keep your active plane tidy."
         : state.view === "pinned"
           ? "Pin important cards so they stay one click away."
           : "No cards match your current filters. Try clearing search or create a new card.";

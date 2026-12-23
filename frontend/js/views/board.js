@@ -1,9 +1,9 @@
-// Flight Board (Kanban) — Drag cards between Planned / In Flight / Landed columns
+// Flight Board (Kanban) — Drag cards between planened / In Flight / Landed columns
 
 import { createCardElement } from "../card.js";
 
 const COLUMNS = [
-  { key: "todo", title: "Planned", hint: "Ready for takeoff" },
+  { key: "todo", title: "planened", hint: "Ready for takeoff" },
   { key: "in_progress", title: "In Flight", hint: "Currently active" },
   { key: "done", title: "Landed", hint: "Completed" },
 ];

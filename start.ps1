@@ -1,4 +1,4 @@
-# Convenience launcher for My-plan on Windows PowerShell
+# Convenience launcher for My-plane on Windows PowerShell
 param(
     [int]$Port = 8765,
     [switch]$OpenBrowser

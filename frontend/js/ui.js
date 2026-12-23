@@ -18,7 +18,7 @@ export function showToast(message, type = "info", durationMs = 2800) {
 }
 
 export const STATUS_LABELS = {
-  todo: "Planned",
+  todo: "planened",
   in_progress: "In Flight",
   done: "Landed",
 };

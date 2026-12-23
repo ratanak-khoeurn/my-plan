@@ -1,4 +1,4 @@
-// Main application controller for My-plan
+// Main application controller for My-plane
 
 import { api } from "./api.js";
 import { escapeHtml, renderMarkdown } from "./markdown.js";
@@ -7,11 +7,11 @@ import { renderApiLabView } from "./views/apiLab.js";
 import { renderBoardView } from "./views/board.js";
 import { renderDailyView } from "./views/daily.js";
 import { renderNotesView } from "./views/notes.js";
-import { renderplanView } from "./views/plan.js";
+import { renderplaneView } from "./views/plane.js";
 
 const VIEW_META = {
-  plan: {
-    title: "plan Canvas",
+  plane: {
+    title: "plane Canvas",
     subtitle: "Drag cards anywhere, double-click empty space to drop a note — synced live to SQLite.",
   },
   daily: {
@@ -24,7 +24,7 @@ const VIEW_META = {
   },
   board: {
     title: "Flight Board",
-    subtitle: "Drag and drop cards between Planned, In Flight, and Landed.",
+    subtitle: "Drag and drop cards between planened, In Flight, and Landed.",
   },
   pinned: {
     title: "Pinned Cards",
@@ -41,11 +41,11 @@ const VIEW_META = {
 };
 
 const state = {
-  view: "plan",
+  view: "plane",
   items: [],
   tags: [],
   stats: null,
-  settings: { plan_name: "My-plan", theme: "dark", snap_to_grid: true },
+  settings: { plane_name: "My-plane", theme: "dark", snap_to_grid: true },
   filters: { q: "", type: "", tag: "", sort: "updated" },
   layoutMode: "grid",
   canvasZoom: 1,
@@ -66,7 +66,7 @@ function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", clean);
   $("themeToggleLabel").textContent = clean === "dark" ? "Light" : "Dark";
   state.settings.theme = clean;
-  localStorage.setItem("my-plan-theme", clean);
+  localStorage.setItem("my-plane-theme", clean);
 }
 
 async function checkHealth() {
@@ -87,7 +87,7 @@ async function loadWorkspaceData() {
     q: state.filters.q || undefined,
     type: state.filters.type || undefined,
     tag: state.filters.tag || undefined,
-    sort: state.view === "plan" ? "canvas" : state.filters.sort,
+    sort: state.view === "plane" ? "canvas" : state.filters.sort,
   };
 
   if (state.view === "archived") {
@@ -123,10 +123,10 @@ async function loadWorkspaceData() {
 }
 
 function updateChrome() {
-  const meta = VIEW_META[state.view] || VIEW_META.plan;
+  const meta = VIEW_META[state.view] || VIEW_META.plane;
   $("viewTitle").textContent = meta.title;
   $("viewSubtitle").textContent = meta.subtitle;
-  $("brandTitle").textContent = state.settings.plan_name || "My-plan";
+  $("brandTitle").textContent = state.settings.plane_name || "My-plane";
 
   document.querySelectorAll(".nav-item").forEach((btn) => {
     btn.classList.toggle("is-active", btn.dataset.view === state.view);
@@ -194,7 +194,7 @@ function renderViewToolbar() {
   const bar = $("viewToolbar");
   bar.innerHTML = "";
 
-  if (state.view === "plan") {
+  if (state.view === "plane") {
     const snapBtn = document.createElement("button");
     snapBtn.type = "button";
     snapBtn.className = `toolbar-btn ${state.settings.snap_to_grid ? "is-active" : ""}`;
@@ -214,7 +214,7 @@ function renderViewToolbar() {
     arrangeBtn.addEventListener("click", async () => {
       await api.autoArrange(3);
       await loadWorkspaceData();
-      showToast("plan Canvas neatly arranged!", "success");
+      showToast("plane Canvas neatly arranged!", "success");
     });
 
     const zoomOut = document.createElement("button");
@@ -308,7 +308,7 @@ const cardHandlers = {
     const next = order[(order.indexOf(item.status) + 1) % order.length];
     await api.updateItem(item.id, { status: next });
     await loadWorkspaceData();
-    const label = next === "done" ? "Landed" : next === "in_progress" ? "In Flight" : "Planned";
+    const label = next === "done" ? "Landed" : next === "in_progress" ? "In Flight" : "planened";
     showToast(`Moved to ${label}`, "success", 1600);
   },
   onMoveStatus: async (item, status) => {
@@ -402,8 +402,8 @@ function openDailyModal(task) {
 
 function renderCurrentView() {
   const container = $("viewContainer");
-  if (state.view === "plan") {
-    renderplanView(container, state, cardHandlers);
+  if (state.view === "plane") {
+    renderplaneView(container, state, cardHandlers);
   } else if (state.view === "daily") {
     renderDailyView(container, state, dailyHandlers);
   } else if (state.view === "board") {
@@ -487,7 +487,7 @@ function openEditor(item = null, defaults = {}) {
     defaults.pos_x !== undefined ? { pos_x: defaults.pos_x, pos_y: defaults.pos_y } : null;
 
   $("editorModalEyebrow").textContent = item ? "Edit Card" : "New Card";
-  $("editorModalTitle").textContent = item ? item.title : "Create on My-plan";
+  $("editorModalTitle").textContent = item ? item.title : "Create on My-plane";
   $("saveEditorBtn").textContent = item ? "Save Changes" : "Create Card";
   $("editorDeleteBtn").classList.toggle("hidden", !item);
 
@@ -533,12 +533,12 @@ function renderCommandItems(query) {
     { label: "New Checklist", hint: "Action", run: () => openEditor(null, { type: "checklist" }) },
     { label: "New Code Snippet", hint: "Action", run: () => openEditor(null, { type: "snippet" }) },
     { label: "New Action Tracker", hint: "Action", run: () => openEditor(null, { type: "tracker" }) },
-    { label: "Go to plan Canvas", hint: "View", run: () => switchView("plan") },
+    { label: "Go to plane Canvas", hint: "View", run: () => switchView("plane") },
     { label: "Go to Daily Tasks", hint: "View", run: () => switchView("daily") },
     { label: "Go to All Notes", hint: "View", run: () => switchView("notes") },
     { label: "Go to Flight Board (Kanban)", hint: "View", run: () => switchView("board") },
     { label: "Go to Backend API Explorer", hint: "View", run: () => switchView("api") },
-    { label: "Auto-Arrange plan Canvas", hint: "Action", run: async () => { await api.autoArrange(3); await loadWorkspaceData(); showToast("Canvas arranged!", "success"); } },
+    { label: "Auto-Arrange plane Canvas", hint: "Action", run: async () => { await api.autoArrange(3); await loadWorkspaceData(); showToast("Canvas arranged!", "success"); } },
     { label: "Toggle Dark / Light Theme", hint: "Preference", run: toggleTheme },
     ...state.items.map((it) => ({
       label: it.title,
@@ -584,7 +584,7 @@ function bindEvents() {
   });
   document.querySelector(".brand__link").addEventListener("click", (e) => {
     e.preventDefault();
-    switchView("plan");
+    switchView("plane");
   });
 
   // Mobile sidebar drawer & desktop collapsible rail
@@ -596,7 +596,7 @@ function bindEvents() {
     const collapsed = $("appShell").classList.toggle("is-sidebar-collapsed");
     $("collapseSidebarBtn").setAttribute("aria-expanded", String(!collapsed));
     $("collapseSidebarBtn").title = collapsed ? "Expand sidebar ([)" : "Collapse sidebar ([)";
-    localStorage.setItem("my-plan-sidebar-collapsed", collapsed ? "1" : "0");
+    localStorage.setItem("my-plane-sidebar-collapsed", collapsed ? "1" : "0");
   };
   $("collapseSidebarBtn").addEventListener("click", toggleSidebarCollapse);
 
@@ -604,14 +604,14 @@ function bindEvents() {
   $("brandTitle").addEventListener("dblclick", async (e) => {
     e.preventDefault();
     e.stopPropagation();
-    const current = state.settings.plan_name || "My-plan";
+    const current = state.settings.plane_name || "My-plane";
     const next = prompt("Rename your workspace:", current)?.trim();
     if (!next || next === current) return;
     try {
-      const updated = await api.updateSettings({ plan_name: next });
+      const updated = await api.updateSettings({ plane_name: next });
       state.settings = { ...state.settings, ...updated };
-      $("brandTitle").textContent = updated.plan_name;
-      showToast(`Renamed to "${updated.plan_name}"`, "success", 1800);
+      $("brandTitle").textContent = updated.plane_name;
+      showToast(`Renamed to "${updated.plane_name}"`, "success", 1800);
     } catch (err) {
       showToast(err.message, "error");
     }
@@ -621,7 +621,7 @@ function bindEvents() {
   $("toggleTagsBtn").addEventListener("click", () => {
     const collapsed = $("tagsGroup").classList.toggle("is-collapsed");
     $("toggleTagsBtn").setAttribute("aria-expanded", String(!collapsed));
-    localStorage.setItem("my-plan-tags-collapsed", collapsed ? "1" : "0");
+    localStorage.setItem("my-plane-tags-collapsed", collapsed ? "1" : "0");
   });
 
   // Footer flight deck widget jumps straight to Daily Tasks
@@ -683,7 +683,7 @@ function bindEvents() {
   $("exportBtn").addEventListener("click", async () => {
     try {
       const data = await api.exportWorkspace();
-      downloadFile(`my-plan-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(data, null, 2));
+      downloadFile(`my-plane-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(data, null, 2));
       showToast("Workspace exported as JSON", "success");
     } catch (err) {
       showToast(`Export failed: ${err.message}`, "error");
@@ -777,7 +777,7 @@ function bindEvents() {
         showToast("Changes saved!", "success", 1800);
       } else {
         await api.createItem(payload);
-        showToast("Card created on My-plan!", "success", 2000);
+        showToast("Card created on My-plane!", "success", 2000);
       }
       $("editorModal").close();
       await loadWorkspaceData();
@@ -856,7 +856,7 @@ async function init() {
       container.innerHTML = `
         <div class="empty-state">
           <div class="empty-state__icon">✈</div>
-          <h3>Start the My-plan server</h3>
+          <h3>Start the My-plane server</h3>
           <p>This app uses a live Python + SQLite backend API. Double-click <strong>start.bat</strong> (or run <strong>.\\start.ps1 -OpenBrowser</strong>), then open <strong>http://127.0.0.1:8765</strong>.</p>
         </div>
       `;
@@ -864,14 +864,14 @@ async function init() {
     return;
   }
 
-  const localTheme = localStorage.getItem("my-plan-theme");
+  const localTheme = localStorage.getItem("my-plane-theme");
   if (localTheme) applyTheme(localTheme);
-  if (localStorage.getItem("my-plan-sidebar-collapsed") === "1") {
+  if (localStorage.getItem("my-plane-sidebar-collapsed") === "1") {
     $("appShell").classList.add("is-sidebar-collapsed");
     $("collapseSidebarBtn").setAttribute("aria-expanded", "false");
     $("collapseSidebarBtn").title = "Expand sidebar ([)";
   }
-  if (localStorage.getItem("my-plan-tags-collapsed") === "1") {
+  if (localStorage.getItem("my-plane-tags-collapsed") === "1") {
     $("tagsGroup").classList.add("is-collapsed");
     $("toggleTagsBtn").setAttribute("aria-expanded", "false");
   }

@@ -531,7 +531,7 @@ html[data-theme="light"] .ambient-glow {
   overflow: auto;
   padding: 0 24px 28px;
 }
-.view-container:has(.plan-viewport) {
+.view-container:has(.plane-viewport) {
   padding: 0;
   overflow: hidden;
   display: flex;

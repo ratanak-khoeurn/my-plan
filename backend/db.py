@@ -126,7 +126,7 @@ CREATE INDEX IF NOT EXISTS idx_daily_logs_date ON daily_task_logs(log_date);
 """
 
 DEFAULT_SETTINGS = {
-    "plan_name": "My-plan",
+    "plane_name": "My-plane",
     "theme": "dark",
     "snap_to_grid": "true",
     "show_stats": "true",
@@ -167,10 +167,10 @@ def _seed_starter_workspace(conn: sqlite3.Connection) -> None:
     starter_items = [
         {
             "id": str(uuid.uuid4()),
-            "title": "Welcome to My-plan ✈",
+            "title": "Welcome to My-plane ✈",
             "content": (
                 "Your dynamic **spatial workspace & note board** backed by a live Python + SQLite REST API.\n\n"
-                "- **Drag any card** on the plan Canvas — positions save instantly.\n"
+                "- **Drag any card** on the plane Canvas — positions save instantly.\n"
                 "- **Double-click** empty canvas space to drop a new note right there.\n"
                 "- Press `Ctrl+K` for the Command Palette or `/` to search.\n"
                 "- Open **API Explorer** to inspect and test every backend endpoint live."
@@ -197,7 +197,7 @@ def _seed_starter_workspace(conn: sqlite3.Connection) -> None:
             "status": "in_progress",
             "priority": "high",
             "color": "indigo",
-            "tags": ["planning", "launch"],
+            "tags": ["planening", "launch"],
             "pinned": 1,
             "pos_x": 420,
             "pos_y": 36,
@@ -206,7 +206,7 @@ def _seed_starter_workspace(conn: sqlite3.Connection) -> None:
             "created_at": ts(160),
             "updated_at": ts(8),
             "checklist": [
-                ("Explore the draggable plan Canvas", 1),
+                ("Explore the draggable plane Canvas", 1),
                 ("Try switching Dark / Light mode", 1),
                 ("Create a custom note or snippet", 0),
                 ("Move a card on the Flight Board (Kanban)", 0),
@@ -341,7 +341,7 @@ def _seed_starter_workspace(conn: sqlite3.Connection) -> None:
 
     conn.execute(
         "INSERT INTO activity_log (item_id, action, summary, created_at) VALUES (?, ?, ?, ?)",
-        (None, "seed", "Initialized My-plan starter workspace", ts(180)),
+        (None, "seed", "Initialized My-plane starter workspace", ts(180)),
     )
 
 
@@ -351,8 +351,8 @@ def _seed_starter_daily_tasks(conn: sqlite3.Connection) -> None:
     today_str = datetime.now().strftime("%Y-%m-%d")
     starter_tasks = [
         {
-            "title": "Morning flight plan — pick top 3 priorities",
-            "description": "Review your plan Canvas and lock in today's must-finish wins.",
+            "title": "Morning flight plane — pick top 3 priorities",
+            "description": "Review your plane Canvas and lock in today's must-finish wins.",
             "category": "work",
             "priority": "high",
             "time_slot": "08:30",
@@ -379,7 +379,7 @@ def _seed_starter_daily_tasks(conn: sqlite3.Connection) -> None:
         },
         {
             "title": "Read or learn something new (30 min)",
-            "description": "Capture key takeaways as a quick Note card on My-plan.",
+            "description": "Capture key takeaways as a quick Note card on My-plane.",
             "category": "learning",
             "priority": "medium",
             "time_slot": "19:00",
@@ -388,7 +388,7 @@ def _seed_starter_daily_tasks(conn: sqlite3.Connection) -> None:
         },
         {
             "title": "Evening review & clear tomorrow's board",
-            "description": "Check off completed tasks and queue tomorrow's takeoff plan.",
+            "description": "Check off completed tasks and queue tomorrow's takeoff plane.",
             "category": "personal",
             "priority": "low",
             "time_slot": "21:00",

@@ -1,4 +1,4 @@
-"""Automated integration tests for the My-plan REST API and static frontend."""
+"""Automated integration tests for the My-plane REST API and static frontend."""
 
 from __future__ import annotations
 
@@ -13,10 +13,10 @@ from urllib.request import ProxyHandler, Request, build_opener
 from backend.api import create_server
 
 
-class MyplanAPITestCase(unittest.TestCase):
+class MyplaneAPITestCase(unittest.TestCase):
     def setUp(self) -> None:
         self.tmpdir = tempfile.TemporaryDirectory()
-        self.db_path = Path(self.tmpdir.name) / "test_my_plan.db"
+        self.db_path = Path(self.tmpdir.name) / "test_my_plane.db"
         self.server = create_server(host="127.0.0.1", port=0, db_path=self.db_path, seed=True)
         host, port = self.server.server_address[:2]
         self.base_url = f"http://{host}:{port}"
@@ -52,11 +52,11 @@ class MyplanAPITestCase(unittest.TestCase):
         status, data = self._req("GET", "/api/health")
         self.assertEqual(status, 200)
         self.assertEqual(data["status"], "ok")
-        self.assertEqual(data["app"], "My-plan")
+        self.assertEqual(data["app"], "My-plane")
 
         html_status, html = self._req("GET", "/")
         self.assertEqual(html_status, 200)
-        self.assertIn("My-plan", html)
+        self.assertIn("My-plane", html)
 
         for asset in (
             "/css/tokens.css",
@@ -67,7 +67,7 @@ class MyplanAPITestCase(unittest.TestCase):
             "/js/card.js",
             "/js/markdown.js",
             "/js/ui.js",
-            "/js/views/plan.js",
+            "/js/views/plane.js",
             "/js/views/daily.js",
             "/js/views/notes.js",
             "/js/views/board.js",
@@ -88,8 +88,8 @@ class MyplanAPITestCase(unittest.TestCase):
             "POST",
             "/api/items",
             {
-                "title": "Flight Plan Alpha",
-                "content": "Ship **My-plan** API v1",
+                "title": "Flight plane Alpha",
+                "content": "Ship **My-plane** API v1",
                 "item_type": "note",
                 "status": "todo",
                 "priority": "high",
@@ -103,7 +103,7 @@ class MyplanAPITestCase(unittest.TestCase):
         self.assertEqual(created["tags"], ["alpha", "api"])
 
         # Search filter
-        status, filtered = self._req("GET", "/api/items?q=Flight%20Plan%20Alpha&tag=alpha")
+        status, filtered = self._req("GET", "/api/items?q=Flight%20plane%20Alpha&tag=alpha")
         self.assertEqual(status, 200)
         self.assertEqual(filtered["count"], 1)
 
@@ -190,7 +190,7 @@ class MyplanAPITestCase(unittest.TestCase):
 
         status, exported = self._req("GET", "/api/export")
         self.assertEqual(status, 200)
-        self.assertEqual(exported["app"], "My-plan")
+        self.assertEqual(exported["app"], "My-plane")
 
         status, imported = self._req(
             "POST",

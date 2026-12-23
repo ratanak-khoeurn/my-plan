@@ -1,16 +1,16 @@
-# My-plan ✈
+# My-plane ✈
 
 A modern, dynamic spatial note board & task cockpit powered by a live **Python + SQLite REST API** with zero external build steps or package installs required.
 
 ## Highlights
 
-- **plan Canvas (Spatial Freeform Board)** — Drag notes, checklists, code snippets, and action trackers anywhere on a dot-grid canvas. Double-click empty space to drop a new card right there. Toggle snap-to-grid, zoom in/out, or click **Auto-Arrange**.
+- **plane Canvas (Spatial Freeform Board)** — Drag notes, checklists, code snippets, and action trackers anywhere on a dot-grid canvas. Double-click empty space to drop a new card right there. Toggle snap-to-grid, zoom in/out, or click **Auto-Arrange**.
 - **Dynamic Cards** — Not just static notes:
   - **Notes**: Markdown formatting (`**bold**`, `*italic*`, lists, blockquotes, `` `code` ``, links) with Write/Preview editor.
   - **Checklists**: Toggle tasks and add new items inline right on the card with a live progress bar.
   - **Code Snippets**: Monospace block with one-click copy.
   - **Action Trackers**: Interactive **−1 / +1 / ↺** habit & goal counter widgets.
-- **Flight Board (Kanban)** — Drag and drop cards between **Planned**, **In Flight**, and **Landed**.
+- **Flight Board (Kanban)** — Drag and drop cards between **planened**, **In Flight**, and **Landed**.
 - **Daily Tasks** — Recurring daily habits & one-off scheduled tasks with time slots, category filters, **progress ring**, **daily streaks**, **date switcher**, and a **7-day completion momentum strip**.
 - **Command Palette (`Ctrl+K`) & Instant Search (`/`)** — Jump to cards, switch views, or run actions keyboard-first.
 - **Dark & Light Themes** — Obsidian Aurora dark mode and Daylight Sky light mode, persisted in SQLite.
@@ -41,7 +41,7 @@ python -m unittest discover -s tests -v
 ## Project Structure
 
 ```text
-My-plan/
+My-plane/
 ├── backend/
 │   ├── config.py        # Paths, ports, and validation constants
 │   ├── db.py            # SQLite schema (WAL mode) + starter workspace seed
@@ -52,12 +52,12 @@ My-plan/
 │   ├── index.html       # Semantic app shell + native <dialog> modals
 │   ├── css/             # Design tokens, dark/light themes, layout & components
 │   ├── js/              # Fetch API client, Markdown renderer, cards & views
-│   └── assets/          # Custom My-plan SVG favicon
+│   └── assets/          # Custom My-plane SVG favicon
 ├── tests/
 │   └── test_api.py      # Integration test suite covering all API routes
 ├── run.py               # Single-command launcher
 ├── start.ps1            # Windows PowerShell launcher
-└── data/                # Auto-created SQLite database (my_plan.db)
+└── data/                # Auto-created SQLite database (my_plane.db)
 ```
 
 ## REST API Reference
@@ -72,7 +72,7 @@ Base URL: `http://127.0.0.1:8765`
 | `GET` | `/api/items/:id` | Retrieve a single card with its checklist items |
 | `PATCH` | `/api/items/:id` | Partially update a card |
 | `DELETE` | `/api/items/:id` | Permanently delete a card |
-| `PATCH` | `/api/items/:id/position` | Save plan Canvas coordinates (`pos_x`, `pos_y`, `bring_to_front`) |
+| `PATCH` | `/api/items/:id/position` | Save plane Canvas coordinates (`pos_x`, `pos_y`, `bring_to_front`) |
 | `POST` | `/api/items/auto-arrange` | Arrange active cards into a clean canvas grid |
 | `POST` | `/api/items/:id/duplicate` | Duplicate an existing card (including checklist entries) |
 | `POST` | `/api/items/:id/checklist` | Add a checklist item inline |
@@ -89,12 +89,12 @@ Base URL: `http://127.0.0.1:8765`
 | `GET` | `/api/tags` | List all active tags with usage counts |
 | `GET` | `/api/stats` | Workspace stats, status breakdown, checklist progress & recent activity |
 | `GET` | `/api/settings` | Fetch workspace preferences |
-| `PATCH` | `/api/settings` | Update preferences (`plan_name`, `theme`, `snap_to_grid`, `show_stats`) |
+| `PATCH` | `/api/settings` | Update preferences (`plane_name`, `theme`, `snap_to_grid`, `show_stats`) |
 | `GET` | `/api/export` | Export full workspace as JSON |
 | `POST` | `/api/import` | Import workspace JSON backup (`replace: false` by default) |
 
 ## Configuration (Environment Variables)
 
-- `MY_plan_HOST` (default `127.0.0.1`)
-- `MY_plan_PORT` (default `8765`)
-- `MY_plan_DB_PATH` (default `./data/my_plan.db`)
+- `MY_plane_HOST` (default `127.0.0.1`)
+- `MY_plane_PORT` (default `8765`)
+- `MY_plane_DB_PATH` (default `./data/my_plane.db`)

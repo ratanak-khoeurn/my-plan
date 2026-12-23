@@ -1,4 +1,4 @@
-// REST API client for My-plan backend
+// REST API client for My-plane backend
 
 const BASE = "";
 

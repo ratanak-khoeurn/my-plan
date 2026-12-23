@@ -453,8 +453,8 @@ html[data-theme="light"] .icon-moon { display: block; }
   background: var(--accent-soft);
 }
 
-/* ========== plan CANVAS (Spatial Freeform Board) ========== */
-.plan-viewport {
+/* ========== plane CANVAS (Spatial Freeform Board) ========== */
+.plane-viewport {
   position: relative;
   flex: 1;
   min-height: 0;
@@ -465,7 +465,7 @@ html[data-theme="light"] .icon-moon { display: block; }
   background-color: var(--bg);
 }
 
-.plan-stage {
+.plane-stage {
   position: relative;
   min-width: 1280px;
   min-height: 760px;
@@ -473,7 +473,7 @@ html[data-theme="light"] .icon-moon { display: block; }
   transition: transform 160ms var(--ease-out);
 }
 
-.plan-hint {
+.plane-hint {
   position: sticky;
   bottom: 14px;
   left: 50%;
@@ -492,14 +492,14 @@ html[data-theme="light"] .icon-moon { display: block; }
   z-index: 900;
 }
 
-.plan-card {
+.plane-card {
   position: absolute;
   width: 344px;
   cursor: grab;
   user-select: none;
   transition: box-shadow var(--transition-fast), border-color var(--transition-fast), transform 120ms var(--ease-out);
 }
-.plan-card.is-dragging {
+.plane-card.is-dragging {
   cursor: grabbing;
   box-shadow: var(--shadow-lg), 0 0 0 1.5px var(--accent);
   transform: rotate(0.8deg) scale(1.015);
